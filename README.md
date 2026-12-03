@@ -46,16 +46,19 @@ path component) are never touched.
 
 ## Install
 
-Install from GitHub. Pin a tag or commit — without a ref, pnpm installs whatever
-the default branch points at *now*, so a later push would silently change what
-runs on users' machines:
-
 ```sh
-dsh plugin --profile web add "github:Mushroomcowisheggs/dsh-hardlink-publish-fallback#v0.1.0"
-
-# strongest: pin the exact commit
-dsh plugin --profile web add "github:Mushroomcowisheggs/dsh-hardlink-publish-fallback#<40-char-sha>"
+dsh plugin --profile web add "github:Mushroomcowisheggs/dsh-hardlink-publish-fallback"
 ```
+
+No `#ref`. pnpm resolves the default branch once and records the **exact commit**
+it got in the profile's `pnpm-lock.yaml` (the entry reads
+`tar.gz/3783213666574d17a39f081e63a9414c86520644`), so the lockfile is what pins
+the running code. Writing a hand-made tag or sha into the install command only
+adds a ref that has to be pushed separately — when it is missing, the install
+fails with `ERR_PNPM_PACKAGE_MANAGER_ADD_RESOLVE_GIT` for no benefit.
+
+Re-running the same command is also how an upgrade happens: pnpm re-resolves the
+default branch and moves the lock entry when the commit moved.
 
 This package is plain JavaScript with **no `prepare`/build script**, so pnpm has
 no lifecycle script to run and no `allowBuilds` authorization is needed. (That
