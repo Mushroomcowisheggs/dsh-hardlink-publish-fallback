@@ -1,3 +1,14 @@
-node_modules/
-*.tgz
-.DS_Store
+# Whitelist: ignore everything, then allow exactly what ships in this repo.
+# Adding a file to the repository means adding its entry here too.
+/*
+!/.gitattributes
+!/.gitignore
+!/DEFECT-REPORT.md
+!/LICENSE
+!/POST.md
+!/PRIOR-REPORTS.md
+!/README.md
+!/cordis.patch.yml
+!/index.js
+!/package.json
+!/test/
